@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suraj Web</title>
+
+    <style>
+#muteBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    position: relative;
+    margin: 40px auto;
+    padding-left: 30px;
+    max-width: 700px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #00f2fe, #ffe600);
+    animation: growLine 2s ease forwards;
+}
+
+@keyframes growLine {
+    from { height: 0; }
+    to { height: 100%; }
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideIn 1s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.5s; }
+.timeline-item:nth-child(2) { animation-delay: 1s; }
+.timeline-item:nth-child(3) { animation-delay: 1.5s; }
+.timeline-item:nth-child(4) { animation-delay: 2s; }
+.timeline-item:nth-child(5) { animation-delay: 2.5s; }
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -2px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background: #ffe600;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255,230,0,0.8);
+}
+
+.timeline-content {
+    padding-left: 30px;
+}
+
+.timeline-content h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.timeline-content p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: #f0f0f0;
+}
+
+/* ===== LOADING SCREEN ===== */
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: hideLoader 4s forwards;
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+}
+
+.loader-content h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+    animation: fadeIn 1.5s ease;
+}
+
+.loader-content p {
+    opacity: 0.8;
+    margin-bottom: 25px;
+    animation: fadeIn 2s ease;
+}
+
+.loading-bar {
+    width: 260px;
+    height: 8px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f2fe, #ffe600);
+    animation: loadProgress 3s ease forwards;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes loadProgress {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hideLoader {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+animation: gradientBG 20s ease infinite;
+
+header {
+    animation: floatHeader 4s ease-in-out infinite;
+}
+
+@keyframes floatHeader {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+.highlight {
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from {
+        text-shadow: 0 0 5px rgba(255,230,0,0.4);
+    }
+    to {
+        text-shadow: 0 0 18px rgba(255,230,0,0.9);
+    }
+}
+
+.doc-img {
+    opacity: 0;
+    transform: scale(0.9);
+    animation: imageFade 1.2s ease forwards;
+}
+
+@keyframes imageFade {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.8s; }
+.card:nth-child(5) { animation-delay: 1s; }
+.card:nth-child(6) { animation-delay: 1.2s; }
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #f2f2f2;
+}
+
+.doc-img {
+    width: 100%;
+    max-width: 800px;
+    display: block;
+    margin: 25px auto;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.8);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.doc-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(0,255,255,0.5);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        -45deg,
+        #1d2671,
+        #c33764,
+        #159957,
+        #155799
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #ffffff;
+
+}
+.card h2 {
+    font-size: 26px;
+    background: linear-gradient(90deg, #ffdd00, #00ffff, #ff5edf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+}
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 30px;
+    margin: 35px 0;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px rgba(255,255,0,0.4);
+        }
+
+        .card h2 {
+            color: #ffcc00;
+        }
+
+   .highlight {
+    color: #ffe600;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(255,230,0,0.6);
+}
+        img {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 12px;
+            display: block;
+            margin: 20px auto;
+            box-shadow: 0 0 15px black;
+        }
+
+        a {
+            color: #00aaff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+     a {
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #ffe600;
+    transform: translateX(5px);
+}
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- Sound Effects -->
+<audio id="introSound" src="https://assets.mixkit.co/sfx/preview/mixkit-cinematic-transition-hit-2945.mp3"></audio>
+<audio id="hoverSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-modern-click-box-check-1120.mp3"></audio>
+
+
+<div class="loader">
+    <div class="loader-content">
+        <h1>Suraj's Life Documentary</h1>
+        <p>Loading the journey...</p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+</div>
+
+    <header>Suraj Web</header>
+
+    <div class="container">
+
+
+       <div class="card">
+    <h2>👋 About Me</h2>
+    <p>
+        Hi, I am <span class="highlight">Suraj</span>, a student, editor,
+        gamer, YouTuber, and a beginner web developer.
+    </p>
+
+
+    <img class="doc-img"
+         src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+         alt="Working on laptop">
+</div><div class="card">
+    <h2>🎬 My Editing Journey</h2>
+    <p>
+        Video editing was my first step into the creative world.
+        It helped me understand storytelling and emotions.
+    </p>
+
+    <img class="doc-img"
+         src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d"
+         alt="Video editing setup">
+</div>
+        <div class="card">
+    <h2>🎮 Gaming Life</h2>
+    <p>
+        Gaming is not just fun for me. It inspired my creativity
+        and pushed me toward content creation.
+    </p>
+
+    <img class="doc-img"
+         src="https://images.unsplash.com/photo-1542751371-adc38448a05e"
+         alt="Gaming setup">
+</div>
+    </div>
+<div class="card">
+    <h2>📖 My Journey Timeline</h2>
+    <ul>
+        <li>Started as a student with big dreams</li>
+        <li>Discovered gaming & content creation</li>
+        <li>Learned video editing for YouTube</li>
+        <li>Started learning HTML & web development</li>
+        <li>Dreaming to become a professional creator & programmer</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h2>🧠 Skills I’m Learning</h2>
+    <p>✔ HTML (Beginner → Improving)</p>
+    <p>✔ CSS (Learning step by step)</p>
+    <p>✔ Video Editing (CapCut / DaVinci)</p>
+    <p>✔ YouTube Content Creation</p>
+    <p>✔ Gaming & Tech Knowledge</p>
+</div>
+
+<div class="card">
+    <h2>⏰ My Daily Routine</h2>
+    <p>📚 School & studies</p>
+    <p>🎮 Gaming & relaxing</p>
+    <p>✂️ Editing videos</p>
+    <p>💻 Learning coding at night</p>
+    <p>😴 Sleep & repeat</p>
+</div>
+
+<div class="card">
+    <h2>🎥 My YouTube Dream</h2>
+    <p>
+        I want to grow on YouTube by creating
+        <span class="highlight">creative, emotional & gaming content</span>.
+        My goal is to improve my skills and inspire people like me.
+    </p>
+</div>
+
+<div class="card">
+    <h2>💡 Why I Started Coding</h2>
+    <p>
+        I started coding because I want to
+        <span class="highlight">create things on my own</span>,
+        not just use apps made by others.
+    </p>
+</div>
+<button id="muteBtn">🔊 Sound ON</button>
+
+
+<div class="card">
+    <h2>🌱 My Future Goals</h2>
+    <p>🚀 Become a professional programmer</p>
+    <p>🎬 Master video editing</p>
+    <p>🌍 Build my own websites & apps</p>
+    <p>💰 Earn online using my skills</p>
+    <p>🧠 Never stop learning</p>
+</div>
+
+<script>
+    // Play intro sound after page load
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            document.getElementById("introSound").play();
+        }, 500);
+    });
+
+    // Hover sound for cards
+    document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("mouseenter", () => {
+            const sound = document.getElementById("hoverSound");
+            sound.currentTime = 0;
+            sound.play();
+        });
+    });
+
+    // Click sound for links
+    document.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            const sound = document.getElementById("clickSound");
+            sound.currentTime = 0;
+            sound.play();
+        });
+    });
+</script>
+
+</body>
